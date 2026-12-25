@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>кампусГид — Презентация проекта</title>
+<meta name="claude:search" content="Презентация IT-проекта «кампусГид» — навигатор по корпусу КЖ с поиском аудиторий, картой этажей, маршрутом и расписанием. Семь слайдов в строгом стиле Apple; навигация стрелками, свайпом и точками; клавиша D открывает сценарий демонстрации.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#000;--fg:#f5f5f7;--mute:#86868b;--card:#1d1d1f;--line:#2d2d30;--acc:#78ef99;--ease:cubic-bezier(.16,1,.3,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#f5f5f7}}
+:root[data-theme="dark"]{--bg:#000;--fg:#f5f5f7}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 50% at var(--gx,50%) var(--gy,0%),rgba(120,239,153,.14),transparent 70%);transition:--gx 1s}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:6vh 8vw;opacity:0;visibility:hidden;transform:scale(.97);transition:opacity .8s var(--ease),transform .9s var(--ease),visibility 0s .8s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.slide.out{transform:scale(1.03)}
+.r{opacity:0;transform:translateY(28px);filter:blur(6px);transition:all .9s var(--ease)}
+.on .r{opacity:1;transform:none;filter:none;transition-delay:calc(var(--i,0)*110ms + 250ms)}
+.eyebrow{font-size:clamp(12px,1.3vw,16px);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:2vh}
+h1{font-size:clamp(56px,13vw,180px);font-weight:700;letter-spacing:-.045em;line-height:1}
+h2{font-size:clamp(32px,5.4vw,76px);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin-bottom:4vh;max-width:18ch}
+.grad{background:linear-gradient(90deg,#a6f7bd,#3fd98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{font-size:clamp(18px,2.2vw,30px);color:var(--mute);font-weight:500;max-width:30ch;line-height:1.35;letter-spacing:-.01em}
+.title{text-align:center;align-items:center}
+.title .meta{margin-top:5vh;font-size:clamp(16px,1.9vw,26px);color:var(--mute)}
+.title .meta b{color:var(--fg);font-weight:600}
+.pill{display:inline-block;margin-top:3vh;padding:8px 18px;border:1px solid var(--line);border-radius:99px;color:var(--mute);font-size:clamp(12px,1.2vw,15px)}
+.grid{display:grid;gap:clamp(10px,1.6vw,22px)}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.2vw,32px);transition:transform .5s var(--ease),border-color .5s}
+.card:hover{transform:translateY(-6px);border-color:#4a4a4f}
+.card small{display:block;color:var(--acc);font-weight:600;font-size:clamp(11px,1.1vw,14px);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.2vh}
+.card h3{font-size:clamp(18px,2.1vw,30px);font-weight:600;letter-spacing:-.02em;margin-bottom:.8vh}
+.card p{color:var(--mute);font-size:clamp(13px,1.35vw,18px);line-height:1.4}
+.big{font-size:clamp(40px,6vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.stack .card h3{font-size:clamp(17px,1.8vw,26px)}
+.flow{display:flex;align-items:stretch;gap:clamp(6px,1vw,14px)}
+.node{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,1.6vw,24px);text-align:center;position:relative}
+.node b{display:block;font-size:clamp(14px,1.7vw,24px);font-weight:600;margin-bottom:.6vh}
+.node span{color:var(--mute);font-size:clamp(11px,1.1vw,15px);line-height:1.3;display:block}
+.node.hi{border-color:var(--acc);box-shadow:0 0 40px rgba(120,239,153,.15)}
+.arr{align-self:center;color:var(--acc);font-size:clamp(16px,2vw,28px)}
+.note{margin-top:3vh;color:var(--mute);font-size:clamp(12px,1.3vw,17px)}
+.on .flow .node{animation:pop .8s var(--ease) both}
+.on .flow .node:nth-child(3){animation-delay:.5s}.on .flow .node:nth-child(5){animation-delay:.65s}.on .flow .node:nth-child(7){animation-delay:.8s}.on .flow .node:nth-child(9){animation-delay:.95s}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+ul.chk{list-style:none;padding:0}
+ul.chk li{padding:1.1vh 0;border-bottom:1px solid var(--line);font-size:clamp(14px,1.6vw,22px);display:flex;gap:12px}
+ul.chk li:before{content:"✓";color:var(--acc);font-weight:700}
+.nav{position:fixed;left:0;right:0;bottom:calc(2.5vh + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:10px;z-index:5}
+.dot{width:7px;height:7px;border-radius:99px;background:#48484a;border:0;padding:0;cursor:pointer;transition:all .5s var(--ease)}
+.dot.on{width:28px;background:var(--fg)}
+.bar{position:fixed;top:0;left:0;height:2px;background:var(--acc);width:0;transition:width .8s var(--ease);z-index:6}
+.cnt{position:fixed;right:3vw;bottom:calc(2.5vh + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:13px;z-index:5;font-variant-numeric:tabular-nums}
+.brand{position:fixed;left:3vw;top:calc(3vh + env(safe-area-inset-top,0px));font-weight:700;letter-spacing:-.02em;font-size:15px;z-index:5;color:var(--mute)}
+.brand i{font-style:normal;color:var(--acc)}
+.hint{position:fixed;left:3vw;bottom:calc(2.5vh + env(safe-area-inset-bottom,0px));color:#5a5a5f;font-size:12px;z-index:5}
+.demo{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:rgba(29,29,31,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-left:1px solid var(--line);padding:calc(5vh + env(safe-area-inset-top,0px)) 28px 28px;transform:translateX(105%);transition:transform .7s var(--ease);z-index:10;overflow-y:auto}
+.demo.open{transform:none}
+.demo h4{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+.demo .sub{color:var(--mute);font-size:13px;margin-bottom:18px}
+.demo ol{padding-left:20px;color:var(--fg);font-size:14.5px;line-height:1.5}
+.demo li{margin-bottom:10px;color:#d1d1d6}
+.demo code{background:#000;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--acc);font-size:13px}
+@media (max-width:760px){.g3,.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.flow{flex-direction:column}.arr{transform:rotate(90deg)}.slide{padding:9vh 6vw 10vh;overflow-y:auto;justify-content:flex-start}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="glow" id="glow"></div>
+<div class="bar" id="bar"></div>
+<div class="brand">кампус<i>Гид</i></div>
+
+<main class="deck" id="deck">
+
+<section class="slide title on">
+  <div class="eyebrow r" style="--i:0">01 — Представление проекта</div>
+  <h1 class="r" style="--i:1">кампус<span class="grad">Гид</span></h1>
+  <p class="lead r" style="--i:2;max-width:none;margin-top:2.5vh">Навигатор по корпусу КЖ: расписание, замены и маршрут до аудитории в одном веб-приложении.</p>
+  <div class="meta r" style="--i:3">Проект разработала <b>Олеся</b></div>
+  <div class="pill r" style="--i:4">Веб-приложение · поиск, карта, маршрут, расписание</div>
+</section>
+
+<section class="slide stack">
+<div class="eyebrow r" style="--i:0">02 — Проблема</div>
+<h2 class="r" style="--i:1">Найти аудиторию не должно быть <span class="grad">квестом.</span></h2>
+<div class="grid g3"><div class="card r" style="--i:3"><small>Навигация</small><h3>Студенты теряются</h3><p>Нужную аудиторию в корпусе сложно найти, особенно новичку.</p></div><div class="card r" style="--i:4"><small>Разрозненность</small><h3>Всё по отдельности</h3><p>Расписание и карта не связаны между собой.</p></div><div class="card r" style="--i:5"><small>Замены</small><h3>Узнают поздно</h3><p>О переносе пары узнают в последний момент и рискуют опоздать.</p></div></div>
+</section>
+
+<section class="slide stack">
+<div class="eyebrow r" style="--i:0">03 — Целевая аудитория</div>
+<h2 class="r" style="--i:1">Для тех, кто спешит <span class="grad">на пару.</span></h2>
+<div class="grid g3"><div class="card r" style="--i:3"><small>Основные</small><h3>Первокурсники</h3><p>Ещё не знают корпус КЖ и тратят время на поиск кабинетов.</p></div><div class="card r" style="--i:4"><small>Каждый день</small><h3>Все студенты корпуса</h3><p>Им важно быстро видеть следующую пару и замены.</p></div><div class="card r" style="--i:5"><small>Дополнительно</small><h3>Гости и новички</h3><p>Могут найти деканат, библиотеку или коворкинг без расспросов.</p></div></div>
+</section>
+
+<section class="slide stack">
+<div class="eyebrow r" style="--i:0">04 — Решение</div>
+<h2 class="r" style="--i:1">Один экран: <span class="grad">от пары до двери.</span></h2>
+<p class="lead r" style="--i:2;max-width:60ch;margin-bottom:3.5vh">кампусГид помогает студентам корпуса КЖ не теряться и не опаздывать: объединяет расписание, замены и карту, чтобы путь до аудитории был понятен сразу.</p><div class="grid g3"><div class="card r" style="--i:3"><small>Шаг 1</small><h3>Увидел пару</h3><p>Карточка показывает следующее занятие и замену.</p></div><div class="card r" style="--i:4"><small>Шаг 2</small><h3>Выбрал место</h3><p>Приложение открывает нужный этаж.</p></div><div class="card r" style="--i:5"><small>Шаг 3</small><h3>Дошёл</h3><p>Маршрут показывает путь, минуты и метры.</p></div></div>
+</section>
+
+<section class="slide stack">
+<div class="eyebrow r" style="--i:0">05 — Функциональность MVP</div>
+<h2 class="r" style="--i:1">Что уже <span class="grad">работает.</span></h2>
+<p class="lead r" style="--i:2;max-width:60ch;margin-bottom:3.5vh">Прототип на React и TypeScript с демо-данными; маршруты заданы вручную.</p><div class="grid g2"><div class="card r" style="--i:3"><small>Поиск</small><h3>5 мест</h3><p>Поиск по названию или номеру аудитории.</p></div><div class="card r" style="--i:4"><small>Карта</small><h3>3 этажа</h3><p>SVG-карта, анимированный маршрут и кнопка «Где я?».</p></div><div class="card r" style="--i:5"><small>Навигация</small><h3>Режим пути</h3><p>Подсказка поворота, кнопки «Начать маршрут» и «Завершить».</p></div><div class="card r" style="--i:6"><small>Расписание</small><h3>3 дня</h3><p>Следующая пара, уведомление о замене и переход к маршруту.</p></div></div>
+</section>
+
+<section class="slide stack">
+<div class="eyebrow r" style="--i:0">06 — Конкуренты и преимущества</div>
+<h2 class="r" style="--i:1">Чем мы <span class="grad">отличаемся.</span></h2>
+<div class="grid g3"><div class="card r" style="--i:3"><small>Альтернатива</small><h3>Таблички и схемы</h3><p>Показывают кабинеты, но не знают вашего расписания.</p></div><div class="card r" style="--i:4"><small>Альтернатива</small><h3>Чаты и расписание</h3><p>Сообщают о замене, но не показывают дорогу; сообщение легко пропустить.</p></div><div class="card r" style="--i:5"><small>Альтернатива</small><h3>Городские карты</h3><p>Помогают дойти до здания, а нам нужен путь до конкретной аудитории.</p></div></div>
+<p class="lead r" style="--i:7;max-width:60ch;margin-top:3vh">Преимущество кампусГида: расписание, замена и маршрут связаны в один сценарий.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow r" style="--i:0">07 — Перспективы</div>
+  <h2 class="r" style="--i:1">Дальше — <span class="grad">живой сервис.</span></h2>
+  <div class="grid g3">
+    <div class="card r" style="--i:2"><small>Сервер</small><h3>Backend и база данных</h3><p>REST API: аудитории, расписание, замены.</p></div>
+    <div class="card r" style="--i:3"><small>Данные</small><h3>Настоящее расписание</h3><p>Загрузка из системы университета, выбор группы.</p></div>
+    <div class="card r" style="--i:4"><small>Маршруты</small><h3>Алгоритм A*</h3><p>Расчёт пути по графу помещений, маршрут с лифтом.</p></div>
+    <div class="card r" style="--i:5"><small>Позиция</small><h3>QR, Wi-Fi, BLE</h3><p>Определение места без ручной привязки.</p></div>
+    <div class="card r" style="--i:6"><small>Уведомления</small><h3>Push о заменах</h3><p>Сообщение до выхода из дома.</p></div>
+    <div class="card r" style="--i:7"><small>Платформы</small><h3>PWA и корпуса</h3><p>Работа офлайн, несколько корпусов, поиск преподавателя.</p></div>
+  </div>
+  
+</section>
+
+<section class="slide">
+<div class="eyebrow r" style="--i:0">08 — Заключение</div>
+<h2 class="r" style="--i:1">Меньше поисков, <span class="grad">меньше опозданий.</span></h2>
+<p class="lead r" style="--i:2;max-width:60ch;margin-bottom:3.5vh">кампусГид ведёт студента от расписания до двери аудитории. Попробуйте прототип: найдите свою следующую пару и постройте маршрут. Спасибо за внимание!</p><div class="grid g2"><div class="card r" style="--i:3"><small>Ценность</small><h3>Всё в одном экране</h3><p>Пара, замена и дорога без переключения между источниками.</p></div><div class="card r" style="--i:4"><small>Призыв</small><h3>Протестируйте и ответьте</h3><p>Каких аудиторий и функций вам не хватает?</p></div></div>
+</section>
+
+</main>
+
+<div class="hint">← → листать · D — сценарий демо · F — во весь экран</div>
+<div class="nav" id="nav"></div>
+<div class="cnt" id="cnt"></div>
+
+<aside class="demo" id="demo">
+  <h4>Сценарий демонстрации</h4>
+  <p class="sub">≈ 3 минуты · перед показом: npm run dev → localhost:5173</p>
+  <ol>
+    <li><b>Главный экран.</b> Покажите карточку «следующая пара» и уведомление о замене: Математика перенесена в 1233.</li>
+    <li><b>Поиск.</b> Введите <code>111</code>, затем <code>библ</code>. Выберите место: карта сменит этаж, появится маршрут.</li>
+    <li><b>Маршрут.</b> Покажите минуты, метры и этаж. Нажмите «Начать маршрут» → баннер → «Завершить».</li>
+    <li><b>Карта.</b> Переключите этаж 1·2·3, нажмите «Где я?».</li>
+    <li><b>Расписание.</b> Вкладка «расписание», переключите дни, нажмите на пару, затем «Маршрут к следующей паре».</li>
+    <li><b>Мобильная версия.</b> Сузьте окно: появится нижнее меню.</li>
+    <li><b>Вывод.</b> Вернитесь к презентации: перспективы → заключение.</li>
+  </ol>
+  <p class="sub" style="margin-top:18px">Если спросят про данные: это демо-данные в коде, серверная часть — первый пункт перспектив.</p>
+</aside>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),n=slides.length,cur=0;
+  var nav=document.getElementById('nav'),bar=document.getElementById('bar'),cnt=document.getElementById('cnt'),glow=document.getElementById('glow'),demo=document.getElementById('demo');
+  var dots=slides.map(function(_,i){var b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Слайд '+(i+1));b.onclick=function(){go(i)};nav.appendChild(b);return b});
+  function count(s){[].forEach.call(s.querySelectorAll('[data-n]'),function(el){var t=+el.dataset.n,k=0;el.textContent=0;var iv=setInterval(function(){k++;el.textContent=k;if(k>=t)clearInterval(iv)},Math.max(90,700/t))})}
+  function go(i){
+    if(i<0||i>=n||i===cur&&slides[i].classList.contains('on'))return;
+    slides[cur].classList.remove('on');slides[cur].classList.add('out');
+    var p=cur;setTimeout(function(){slides[p].classList.remove('out')},900);
+    cur=i;slides[cur].classList.add('on');
+    dots.forEach(function(d,k){d.classList.toggle('on',k===cur)});
+    bar.style.width=((cur+1)/n*100)+'%';cnt.textContent=(cur+1)+' / '+n;
+    glow.style.setProperty('--gx',(20+cur*10)+'%');
+    count(slides[cur]);
+  }
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'){e.preventDefault();go(cur+1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();go(cur-1)}
+    else if(k==='Home')go(0);else if(k==='End')go(n-1);
+    else if(k==='d'||k==='D'||k==='в'||k==='В')demo.classList.toggle('open');
+    else if(k==='f'||k==='F'||k==='а'||k==='А'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
+    else if(k==='Escape')demo.classList.remove('open');
+  });
+  var sx=0,sy=0;
+  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
+  document.getElementById('deck').addEventListener('click',function(e){if(e.target.closest('.card,.node,ul,aside'))return;go(cur+(e.clientX>innerWidth/2?1:-1))});
+  dots[0].classList.add('on');bar.style.width=(1/n*100)+'%';cnt.textContent='1 / '+n;
+})();
+</script>
+</body>
+</html>
